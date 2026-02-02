@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section text-center">
+    <h1 class="display-3 fw-bold">Clínica Veterinaria "Huellitas"</h1>
+    <p class="lead">Cuidamos de tus mascotas como si fueran nuestras.</p>
+    {% if not user.is_authenticated %}
+    <hr class="my-4 bg-white">
+    <p>Regístrate y gestiona las citas de tus mascotas fácilmente.</p>
+    <div class="mt-4">
+        <a class="btn btn-light btn-lg fw-bold text-primary me-2" href="{% url 'login' %}" role="button">Iniciar
+            Sesión</a>
+        <a class="btn btn-outline-light btn-lg fw-bold" href="{% url 'signup' %}" role="button">Registrarse</a>
+    </div>
+    {% else %}
+    <a class="btn btn-light btn-lg fw-bold text-primary mt-3" href="{% url 'nueva_cita' %}" role="button">Agendar Nueva
+        Cita</a>
+    {% endif %}
+</div>
+
+<div class="row text-center mt-5 mb-5">
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="card-body">
+                <i class="fas fa-stethoscope fa-3x text-secondary mb-3"></i>
+                <h3 class="card-title">Atención Médica</h3>
+                <p class="card-text">Consultas generales y especializadas para el bienestar de tu mascota.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="card-body">
+                <i class="fas fa-syringe fa-3x text-secondary mb-3"></i>
+                <h3 class="card-title">Vacunación</h3>
+                <p class="card-text">Mantén al día el calendario de vacunas y protege a tu amigo.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="card-body">
+                <i class="fas fa-cut fa-3x text-secondary mb-3"></i>
+                <h3 class="card-title">Estética</h3>
+                <p class="card-text">Servicios de peluquería y baño para que luzcan increíbles.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

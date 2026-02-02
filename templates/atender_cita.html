@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mt-4 justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4>Atención de Cita</h4>
+                <p class="mb-0">Paciente: <strong>{{ cita.mascota.nombre }}</strong> ({{ cita.mascota.especie }})</p>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Estado</label>
+                            {{ form.estado }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Peso (kg)</label>
+                            {{ form.peso }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Síntomas</label>
+                        {{ form.sintomas }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Diagnóstico</label>
+                        {{ form.diagnostico }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tratamiento</label>
+                        {{ form.tratamiento }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Notas Adicionales</label>
+                        {{ form.notas }}
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+                        <a href="{% url 'lista_citas' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

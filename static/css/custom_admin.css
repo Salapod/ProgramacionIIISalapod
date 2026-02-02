@@ -1,0 +1,30 @@
+/* Ocultar el texto del hash reduciendo su tamaño a 0 */
+div.field-password div.readonly,
+.form-group.field-password div.readonly {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+}
+
+/* Restaurar el enlace "Restablecer contraseña" */
+div.field-password div.readonly a,
+.form-group.field-password div.readonly a {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: #fff !important;
+    background-color: #27ae60;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    visibility: visible !important;
+    margin-top: 2px;
+}
+
+div.field-password div.readonly a:hover,
+.form-group.field-password div.readonly a:hover {
+    background-color: #219150;
+    text-decoration: none;
+    color: #fff !important;
+}
